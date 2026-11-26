@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शुभ विवाह | चि. नितीश एवं अ. सौ. का. श्रेया</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Scroll Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --royal-maroon: #580b18;
+            --deep-crimson: #38040e;
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --ivory-bg: #fdf8ee;
+            --card-bg: rgba(255, 250, 240, 0.94);
+            --text-dark: #2c1418;
+            --emerald-accent: #1b5e20;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tiro Devanagari Hindi', 'Poppins', serif;
+            background-color: var(--deep-crimson);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.15) 0%, transparent 60%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ================= WELCOME CURTAIN / ENVELOPE OVERLAY ================= */
+        #curtain-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #6b0f1a 0%, #2b0308 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 1s ease;
+            border: 8px double var(--gold-primary);
+        }
+
+        #curtain-overlay.opened {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .ganesh-emblem {
+            font-size: 3.5rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        .curtain-shloka {
+            color: var(--gold-light);
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .curtain-title {
+            font-family: 'Rozha One', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .curtain-subtitle {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            opacity: 0.9;
+        }
+
+        .open-card-btn {
+            background: var(--gold-gradient);
+            color: var(--deep-crimson);
+            border: none;
+            padding: 16px 42px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            font-family: 'Tiro Devanagari Hindi', serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: bounceBtn 2s infinite;
+        }
+
+        .open-card-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 40px rgba(252, 246, 186, 0.9);
+        }
+
+        /* ================= FLOATING PETALS CANVAS ================= */
+        #petals-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 998;
+        }
+
+        /* ================= FLOATING AUDIO & QUICK BAR ================= */
+        .floating-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .float-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            color: var(--deep-crimson);
+            border: 2px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.12);
+        }
+
+        .float-btn.whatsapp-float {
+            background: #25D366;
+            color: white;
+        }
+
+        /* ================= MAIN CONTAINER & ROYAL FRAME ================= */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 15px 80px;
+        }
+
+        .royal-section {
+            background: var(--card-bg);
+            border: 2px solid var(--gold-primary);
+            border-radius: 20px;
+            padding: 40px 25px;
+            margin-bottom: 35px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(212, 175, 55, 0.15);
+            overflow: hidden;
+        }
+
+        .royal-section::before {
+            content: "❖";
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+        }
+
+        .royal-section::after {
+            content: "❖";
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-header h2 {
+            font-family: 'Rozha One', serif;
+            font-size: clamp(1.9rem, 4vw, 2.8rem);
+            color: var(--royal-maroon);
+            display: inline-block;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-header h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 15%;
+            width: 70%;
+            height: 3px;
+            background: var(--gold-gradient);
+            border-radius: 2px;
+        }
+
+        /* ================= HERO INVITATION SECTION ================= */
+        .hero-section {
+            text-align: center;
+            background: linear-gradient(180deg, #fffdf7 0%, #f9eed7 100%);
+            border: 3px double var(--gold-primary);
+            padding: 50px 20px;
+        }
+
+        .mantra-top {
+            color: var(--royal-maroon);
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+        }
+
+        .shloka-box {
+            background: rgba(212, 175, 55, 0.12);
+            border-left: 4px solid var(--royal-maroon);
+            border-right: 4px solid var(--royal-maroon);
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 750px;
+            margin: 0 auto 25px;
+            font-size: 1.05rem;
+            color: #4a0e17;
+            line-height: 1.7;
+        }
+
+        .couple-showcase {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .couple-card {
+            background: #fff;
+            border: 2px solid var(--gold-primary);
+            border-radius: 16px;
+            padding: 25px;
+            width: 100%;
+            max-width: 650px;
+            box-shadow: 0 8px 25px rgba(88, 11, 24, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .couple-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .person-title {
+            font-size: 1rem;
+            color: #7a5c1d;
+            font-weight: 600;
+        }
+
+        .person-name {
+            font-family: 'Rozha One', serif;
+            font-size: clamp(2rem, 5vw, 2.9rem);
+            color: var(--royal-maroon);
+            margin: 5px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .lineage-text {
+            font-size: 1.05rem;
+            color: #3d2327;
+            line-height: 1.6;
+        }
+
+        .weds-badge {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: var(--royal-maroon);
+            color: var(--gold-light);
+            border: 3px solid var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Rozha One', serif;
+            font-size: 1.4rem;
+            box-shadow: 0 5px 20px rgba(88, 11, 24, 0.35);
+            margin: -10px 0;
+            z-index: 2;
+        }
+
+        /* ================= HIGHLIGHTED LOCATION BADGES ================= */
+        .location-highlight {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #fff5d6 0%, #ffe8a3 100%);
+            border: 1.5px solid #c99a2e;
+            color: #4a0d16;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-top: 8px;
+            text-decoration: none;
+            box-shadow: 0 3px 10px rgba(201, 154, 46, 0.2);
+            transition: all 0.25s ease;
+        }
+
+        .location-highlight:hover {
+            background: var(--royal-maroon);
+            color: var(--gold-light);
+            border-color: var(--gold-primary);
+            transform: translateY(-2px);
+        }
+
+        .location-highlight i {
+            color: #d32f2f;
+        }
+
+        .location-highlight:hover i {
+            color: var(--gold-light);
+        }
+
+        /* ================= COUNTDOWN TIMER ================= */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 600px;
+            margin: 25px auto 0;
+        }
+
+        .time-box {
+            background: var(--royal-maroon);
+            color: var(--gold-light);
+            border: 2px solid var(--gold-primary);
+            border-radius: 14px;
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .time-box span {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.5rem, 4vw, 2.3rem);
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .time-box small {
+            font-size: 0.9rem;
+            color: var(--gold-light);
+        }
+
+        /* ================= EVENTS TIMELINE ================= */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .event-card {
+            background: #fff;
+            border: 1.5px solid var(--gold-primary);
+            border-radius: 16px;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+
+        .event-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(88, 11, 24, 0.18);
+            border-color: var(--royal-maroon);
+        }
+
+        .event-card.featured-event {
+            background: linear-gradient(145deg, #fffdf7 0%, #fff0cc 100%);
+            border: 2.5px solid var(--royal-maroon);
+        }
+
+        .event-icon {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 12px;
+            background: var(--royal-maroon);
+            color: var(--gold-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            border: 2px solid var(--gold-primary);
+        }
+
+        .event-title {
+            font-family: 'Rozha One', serif;
+            font-size: 1.65rem;
+            color: var(--royal-maroon);
+            margin-bottom: 8px;
+        }
+
+        .event-date {
+            display: inline-block;
+            background: var(--royal-maroon);
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .event-time {
+            font-weight: 700;
+            color: #5a3e10;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        .baraat-notice {
+            margin-top: 25px;
+            background: linear-gradient(90deg, #580b18, #801326, #580b18);
+            color: #fff;
+            padding: 18px 25px;
+            border-radius: 14px;
+            border: 2px solid var(--gold-primary);
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .baraat-notice strong {
+            color: var(--gold-light);
+        }
+
+        /* ================= HIGHLIGHTED VENUES & MAPS ================= */
+        .venues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .venue-card {
+            background: #fff;
+            border: 2px solid var(--gold-primary);
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+        }
+
+        .venue-badge {
+            align-self: flex-start;
+            background: var(--gold-gradient);
+            color: var(--deep-crimson);
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .venue-card h3 {
+            font-family: 'Rozha One', serif;
+            font-size: 1.45rem;
+            color: var(--royal-maroon);
+            margin-bottom: 8px;
+        }
+
+        .venue-card p {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--royal-maroon);
+            color: var(--gold-light);
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid var(--gold-primary);
+        }
+
+        .map-btn:hover {
+            background: #7a1022;
+            transform: scale(1.03);
+        }
+
+        /* ================= HIGHLIGHTED GHARWALE & MEHMAN ================= */
+        .search-filter-box {
+            max-width: 500px;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+
+        .search-filter-box input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border-radius: 30px;
+            border: 2px solid var(--gold-primary);
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            background: #fff;
+        }
+
+        .search-filter-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--royal-maroon);
+        }
+
+        .family-category {
+            margin-bottom: 28px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 22px;
+            border: 1.5px solid rgba(212, 175, 55, 0.6);
+        }
+
+        .category-title {
+            font-family: 'Rozha One', serif;
+            font-size: 1.5rem;
+            color: var(--royal-maroon);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px dashed var(--gold-primary);
+            padding-bottom: 8px;
+        }
+
+        .manuhar-shayari {
+            font-style: italic;
+            color: #6b1d29;
+            background: #fff9eb;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .names-pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Highlighted Pills for Gharwale */
+        .name-pill {
+            background: linear-gradient(135deg, #fff8e7 0%, #ffefc2 100%);
+            border: 1.5px solid #d4af37;
+            color: #3d0a12;
+            padding: 7px 15px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            transition: all 0.25s ease;
+        }
+
+        .name-pill:hover {
+            background: var(--royal-maroon);
+            color: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .name-pill.host-highlight {
+            background: linear-gradient(135deg, #580b18 0%, #851226 100%);
+            color: var(--gold-light);
+            border: 1.5px solid var(--gold-primary);
+            font-size: 1.05rem;
+        }
+
+        /* Highlighted Cards for Mukhya Atithi (Mehman) */
+        .guests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .guest-card {
+            background: linear-gradient(135deg, #fdf6e7 0%, #fae8c3 100%);
+            border-left: 4px solid var(--royal-maroon);
+            border-top: 1px solid var(--gold-primary);
+            border-right: 1px solid var(--gold-primary);
+            border-bottom: 1px solid var(--gold-primary);
+            padding: 10px 14px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease;
+        }
+
+        .guest-card:hover {
+            transform: scale(1.03);
+            background: #fff3d1;
+        }
+
+        .guest-name {
+            font-weight: 700;
+            color: var(--royal-maroon);
+            font-size: 1.05rem;
+        }
+
+        .guest-city {
+            font-size: 0.88rem;
+            color: #5c4314;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 3px;
+        }
+
+        /* ================= INTERACTIVE BLESSING / RSVP WALL ================= */
+        .rsvp-box {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 16px;
+            border: 2px solid var(--gold-primary);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            color: var(--royal-maroon);
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid #d4af37;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .whatsapp-rsvp-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #1ebe5d 0%, #128c7e 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 18px rgba(18, 140, 126, 0.35);
+            transition: transform 0.25s ease;
+        }
+
+        .whatsapp-rsvp-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ================= DIRECT CALL & WHATSAPP CONTACT CARDS ================= */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 15px;
+        }
+
+        .contact-card {
+            background: #fff;
+            border: 1.5px solid var(--gold-primary);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .contact-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--royal-maroon);
+        }
+
+        .contact-tag {
+            font-size: 0.8rem;
+            background: #f5ebd6;
+            color: #63460e;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .contact-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-call, .btn-wa {
+            padding: 9px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-call {
+            background: var(--royal-maroon);
+            color: var(--gold-light);
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: #fff;
+        }
+
+        .btn-call:hover, .btn-wa:hover {
+            opacity: 0.9;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            text-align: center;
+            color: var(--gold-light);
+            padding: 30px 15px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* ================= ANIMATIONS ================= */
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(212,175,55,0.6)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 18px rgba(252,246,186,0.95)); }
+        }
+
+        @keyframes bounceBtn {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @media (max-width: 600px) {
+            .countdown-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .royal-section {
+                padding: 30px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FALLING FLOWER PETALS CANVAS -->
+    <canvas id="petals-canvas"></canvas>
+
+    <!-- ROYAL OPENING CURTAIN OVERLAY -->
+    <div id="curtain-overlay">
+        <div class="ganesh-emblem"><i class="fa-solid fa-om"></i></div>
+        <div class="curtain-shloka">॥ श्री गणेशाय नमः ॥</div>
+        <h1 class="curtain-title">नितीश & श्रेया</h1>
+        <p class="curtain-subtitle">शाही विवाह निमंत्रण • मंगलवार, 26 जनवरी 2027</p>
+        <button class="open-card-btn" onclick="openInvitation()">
+            <i class="fa-solid fa-envelope-open-text"></i> निमंत्रण पत्र खोलें
+        </button>
+    </div>
+
+    <!-- FLOATING ACTION BUTTONS -->
+    <div class="floating-controls">
+        <button class="float-btn" id="music-toggle" title="शुभ शहनाई संगीत" onclick="toggleMusic()">
+            <i class="fa-solid fa-volume-xmark" id="music-icon"></i>
+        </button>
+        <a href="https://wa.me/919974750405?text=नमस्ते!%20चि.%20नितीश%20और%20श्रेया%20के%20शुभ%20विवाह%20की%20हार्दिक%20बधाई!" target="_blank" class="float-btn whatsapp-float" title="WhatsApp शुभकामनाएं भेजें">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- MAIN INVITATION CONTENT -->
+    <div class="container">
+
+        <!-- 1. HERO & COUPLE SECTION -->
+        <section class="royal-section hero-section" data-aos="zoom-in" data-aos-duration="1000">
+            <div class="mantra-top">॥ श्री गणेशाय नमः ॥</div>
+            
+            <div class="shloka-box">
+                "वक्रतुंड महाकाय सूर्यकोटि समप्रभः। निर्विघ्नं कुरुमे देव सर्व कार्येषु सर्वदा॥"<br>
+                "भेज रहा हूँ स्नेह निमंत्रण प्रियवर तुम्हे बुलाने को। हे मानव के राजहंस तुम भूल न जाना आने को॥<br>
+                सजा रहे यह प्रेम बगीचा उपर प्रेम की डाली से। श्रेया तुम भी सजी रहो नितीश जैसे माली से॥"
+            </div>
+
+            <p style="font-size: 1.15rem; color: #580b18; font-weight: 600;">
+                मान्यवर श्री / श्रीमती,<br>
+                परमपिता परमेश्वर की असीम अनुकम्पा से मेरे ज्येष्ठ सुपुत्र
+            </p>
+
+            <div class="couple-showcase">
+                <!-- GROOM -->
+                <div class="couple-card" data-aos="fade-right" data-aos-delay="150">
+                    <div class="person-title">वर (Groom)</div>
+                    <h1 class="person-name">चि. नितीश शाह (कशोधन)</h1>
+                    <div class="lineage-text">
+                        <strong>सुपुत्र:</strong> श्री संतोष रामधनी शाह<br>
+                        <strong>सुपौत्र:</strong> स्व. रामधनी मगरु शाह<br>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Ekwana+Rakahat+Ghat+Deoria+Uttar+Pradesh" target="_blank" class="location-highlight">
+                            <i class="fa-solid fa-location-dot"></i> मूल निवासी: एकवना, रकहट घाट, जि. देवरीया (उ.प्र.)
+                        </a><br>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Radhika+Residency+Mohannagar+Solsumba+Umargam+Valsad+Gujarat" target="_blank" class="location-highlight">
+                            <i class="fa-solid fa-location-dot"></i> वर्तमान निवास: मु.पो. सोलसुंबा, मोहननगर, नीयर राधीका रेसीडेन्सी, ता. उमरगाव, जि. वलसाड (गुजरात)
+                        </a>
+                    </div>
+                </div>
+
+                <div class="weds-badge" data-aos="zoom-in" data-aos-delay="300">संग</div>
+
+                <!-- BRIDE -->
+                <div class="couple-card" data-aos="fade-left" data-aos-delay="150">
+                    <div class="person-title">वधू (Bride)</div>
+                    <h1 class="person-name">अ. सौ. का. श्रेया शाह (कशोधन)</h1>
+                    <div class="lineage-text">
+                        <strong>सुपुत्री:</strong> श्री संजय कश्यप<br>
+                        <strong>सुपौत्री:</strong> श्री रामपरसन कश्यप<br>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Madanpur+Gola+Deoria+Uttar+Pradesh" target="_blank" class="location-highlight">
+                            <i class="fa-solid fa-location-dot"></i> मूल निवासी: ग्राम - मदनपुर (गोला), पोस्ट मदनपुर, जिला - देवरिया (उ.प्र.)
+                        </a><br>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Winners+School+Amarnagar+Chanod+Vapi+Gujarat+396191" target="_blank" class="location-highlight">
+                            <i class="fa-solid fa-location-dot"></i> वर्तमान निवास: मैंगा विला रो हाउस नं. 43, अमरनगर, विनर्स स्कूल के पिछे, चनोद वापी, गुजरात - 396171
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <p style="font-size: 1.15rem; max-width: 750px; margin: 0 auto; line-height: 1.7; color: #3d1219;">
+                के साथ संवत 2083 शाक 1948 माघ मासे शुभे कृष्ण पक्ष प्रचातुर्याम विधों आरान्ते पंचम्याम विधौ <strong>मंगलवार दिनांक 26-01-2027</strong> की मंगल शुभ बेला में होना निश्चित हुआ है। अतः इस अवसर पर आप सहपरिवार पधारकर वर-वधु को शुभ आर्शिवाद प्रदान कर हमे अनुग्रहित करें।
+            </p>
+
+            <!-- LIVE COUNTDOWN -->
+            <div class="countdown-grid" id="countdown" data-aos="fade-up">
+                <div class="time-box"><span id="days">00</span><small>दिन (Days)</small></div>
+                <div class="time-box"><span id="hours">00</span><small>घंटे (Hours)</small></div>
+                <div class="time-box"><span id="minutes">00</span><small>मिनट (Mins)</small></div>
+                <div class="time-box"><span id="seconds">00</span><small>सेकंड (Secs)</small></div>
+            </div>
+        </section>
+
+        <!-- 2. MANGLIK KARYAKRAM (EVENTS TIMELINE) -->
+        <section class="royal-section" data-aos="fade-up">
+            <div class="section-header">
+                <h2>॥ मांगलिक कार्यक्रम ॥</h2>
+            </div>
+
+            <div class="events-grid">
+                <!-- Event 1 -->
+                <div class="event-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="event-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <h3 class="event-title">उरदी</h3>
+                    <div class="event-date">शुक्रवार, दि. 22/01/2027</div>
+                    <div class="event-time"><i class="fa-regular fa-clock"></i> सुबह 8 बजे से 11 बजे तक</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Radhika+Residency+Mohannagar+Solsumba+Umargam+Valsad" target="_blank" class="location-highlight">
+                        <i class="fa-solid fa-location-dot"></i> निवास स्थान, सोलसुंबा (उमरगाव)
+                    </a>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="event-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="event-icon"><i class="fa-solid fa-hands-praying"></i></div>
+                    <h3 class="event-title">हल्दी मंडप एवं मटकोडवा</h3>
+                    <div class="event-date">सोमवार, दि. 25/01/2027</div>
+                    <div class="event-time"><i class="fa-regular fa-clock"></i> दोपहर 2 बजे से सायं तक</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Radhika+Residency+Mohannagar+Solsumba+Umargam+Valsad" target="_blank" class="location-highlight">
+                        <i class="fa-solid fa-location-dot"></i> निवास स्थान, सोलसुंबा (उमरगाव)
+                    </a>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="event-card featured-event" data-aos="fade-up" data-aos-delay="300">
+                    <div class="event-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                    <h3 class="event-title">शुभ विवाह</h3>
+                    <div class="event-date">मंगलवार, दि. 26/01/2027</div>
+                    <div class="event-time"><i class="fa-solid fa-moon"></i> द्वितीय तिथी रात्रे शुभ बेला</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Royal+Inn+Gunjan+Cinema+Compound+GIDC+Vapi" target="_blank" class="location-highlight">
+                        <i class="fa-solid fa-location-dot"></i> नटराज एन्ड शिवम हॉल, होटल रॉयल इन, वापी
+                    </a>
+                </div>
+
+                <!-- Event 4 -->
+                <div class="event-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="event-icon"><i class="fa-solid fa-car-side"></i></div>
+                    <h3 class="event-title">शुभ विदाई</h3>
+                    <div class="event-date">बुधवार, दि. 27/01/2027</div>
+                    <div class="event-time"><i class="fa-solid fa-sun"></i> प्रातः शुभ बेला पर</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Royal+Inn+Gunjan+Cinema+Compound+GIDC+Vapi" target="_blank" class="location-highlight">
+                        <i class="fa-solid fa-location-dot"></i> विवाह स्थल, जी.आई.डी.सी., वापी
+                    </a>
+                </div>
+
+                <!-- Event 5 -->
+                <div class="event-card featured-event" data-aos="fade-up" data-aos-delay="500">
+                    <div class="event-icon"><i class="fa-solid fa-utensils"></i></div>
+                    <h3 class="event-title">प्रितीभोज (Reception)</h3>
+                    <div class="event-date">बुधवार, दि. 27/01/2027</div>
+                    <div class="event-time"><i class="fa-regular fa-clock"></i> शाम 7 बजे से रात 11 बजे तक</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Rajasthan+Seva+Samiti+Party+Plot+Umargam+West" target="_blank" class="location-highlight">
+                        <i class="fa-solid fa-location-dot"></i> राजस्थान सेवा समीती पार्टीप्लोट, उमरगाम (W)
+                    </a>
+                </div>
+            </div>
+
+            <!-- BARAAT NOTICE -->
+            <div class="baraat-notice" data-aos="zoom-in">
+                <i class="fa-solid fa-horse"></i> <strong>विशेष नोट:</strong> मंगलवार दि. <strong>26/01/2027</strong> को बारात हमारे निवास स्थान (मोहननगर, सोलसुंबा) से निजी साधन द्वारा <strong>3 बजे सायं</strong> को <strong>वापी</strong> के लिए प्रस्थान करेगी।
+            </div>
+        </section>
+
+        <!-- 3. HIGHLIGHTED LOCATIONS & GOOGLE MAPS -->
+        <section class="royal-section" data-aos="fade-up">
+            <div class="section-header">
+                <h2>॥ प्रमुख विवाह एवं कार्यक्रम स्थल ॥</h2>
+            </div>
+
+            <div class="venues-grid">
+                <!-- Venue 1 -->
+                <div class="venue-card" data-aos="fade-right">
+                    <div>
+                        <span class="venue-badge">शुभ विवाह स्थल (26/01/2027)</span>
+                        <h3>नटराज एन्ड शिवम हॉल, होटल रॉयल इन</h3>
+                        <p><i class="fa-solid fa-map-pin" style="color:#d32f2f;"></i> गुंजन सिनेमा कम्पाउन्ड, जी. आई. डी. सी., वापी (गुजरात)<br>
+                        <small><strong>हॉल संपर्क:</strong> 9890267130, 8484842046, 7753852801</small></p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Royal+Inn+Gunjan+Cinema+Compound+GIDC+Vapi" target="_blank" class="map-btn">
+                        <i class="fa-solid fa-diamond-turn-right"></i> Google Map पर रास्ता देखें
+                    </a>
+                </div>
+
+                <!-- Venue 2 -->
+                <div class="venue-card" data-aos="fade-up">
+                    <div>
+                        <span class="venue-badge">प्रितीभोज स्थल (27/01/2027)</span>
+                        <h3>राजस्थान सेवा समीती पार्टीप्लोट</h3>
+                        <p><i class="fa-solid fa-map-pin" style="color:#d32f2f;"></i> Near M. K. Mehta, उमरगाम (West), जि. वलसाड (गुजरात)</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Rajasthan+Seva+Samiti+Party+Plot+Near+MK+Mehta+Umargam+West" target="_blank" class="map-btn">
+                        <i class="fa-solid fa-diamond-turn-right"></i> Google Map पर रास्ता देखें
+                    </a>
+                </div>
+
+                <!-- Venue 3 -->
+                <div class="venue-card" data-aos="fade-left">
+                    <div>
+                        <span class="venue-badge">निमंत्रक निवास स्थान (उरदी एवं हल्दी)</span>
+                        <h3>संतोष रामधनी शाह निवास</h3>
+                        <p><i class="fa-solid fa-map-pin" style="color:#d32f2f;"></i> मु.पो. सोलसुंबा, मोहननगर, नीयर राधीका रेसीडेन्सी, ता. उमरगाव, जि. वलसाड (गुजरात)</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Radhika+Residency+Mohannagar+Solsumba+Umargam+Valsad" target="_blank" class="map-btn">
+                        <i class="fa-solid fa-diamond-turn-right"></i> Google Map पर रास्ता देखें
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HIGHLIGHTED GHARWALE & MEHMAN SECTION -->
+        <section class="royal-section" data-aos="fade-up">
+            <div class="section-header">
+                <h2>॥ हमारे अपने (घरवाले एवं मुख्य अतिथि) ॥</h2>
+            </div>
+
+            <!-- Interactive Name Search Filter -->
+            <div class="search-filter-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="nameSearch" onkeyup="filterNames()" placeholder="यहाँ किसी भी सदस्य या अतिथि का नाम या शहर खोजें...">
+            </div>
+
+            <!-- NIMANTRAK -->
+            <div class="family-category" data-aos="fade-up">
+                <h3 class="category-title"><i class="fa-solid fa-crown"></i> ॥ निमंत्रक (स्वागताकांक्षी) ॥</h3>
+                <div class="names-pill-container">
+                    <span class="name-pill host-highlight searchable-item">संतोष रामधनी शाह (कशोधन) - सोलसुंबा, उमरगाव</span>
+                </div>
+            </div>
+
+            <!-- VINEET -->
+            <div class="family-category" data-aos="fade-up">
+                <h3 class="category-title"><i class="fa-solid fa-hands-clapping"></i> ॥ विनीत ॥</h3>
+                <div class="names-pill-container">
+                    <span class="name-pill host-highlight searchable-item">झब्बुलाल नगरु शाह</span>
+                    <span class="name-pill host-highlight searchable-item">अशोक शाह</span>
+                    <span class="name-pill host-highlight searchable-item">कनैया शाह</span>
+                    <span class="name-pill host-highlight searchable-item">संतोष शाह</span>
+                    <span class="name-pill host-highlight searchable-item">सुरेन्द्र शाह</span>
+                    <span class="name-pill host-highlight searchable-item">विष्णु शाह</span>
+                    <span class="name-pill host-highlight searchable-item">कपिल शाह</span>
+                </div>
+            </div>
+
+            <!-- DARSHANABHILASHI -->
+            <div class="family-category" data-aos="fade-up">
+                <h3 class="category-title"><i class="fa-solid fa-users"></i> ॥ दर्शनाभिलाषी ॥</h3>
+                <div class="names-pill-container">
+                    <span class="name-pill searchable-item">दिपक</span>
+                    <span class="name-pill searchable-item">कुलदिप</span>
+                    <span class="name-pill searchable-item">अमरदिप</span>
+                    <span class="name-pill searchable-item">संदिप</span>
+                    <span class="name-pill searchable-item">विकास</span>
+                    <span class="name-pill searchable-item">वेदांत</span>
+                    <span class="name-pill searchable-item">ओमकर</span>
+                    <span class="name-pill searchable-item">ओमकेश्वर</span>
+                    <span class="name-pill searchable-item">निखील</span>
+                    <span class="name-pill searchable-item">निशांत</span>
+                    <span class="name-pill searchable-item">आयुष</span>
+                    <span class="name-pill searchable-item">आदर्श</span>
+                    <span class="name-pill host-highlight searchable-item">एवं समस्त शाह परिवार</span>
+                </div>
+            </div>
+
+            <!-- MEETHO MANUHAR (KIDS & YOUNGSTERS) -->
+            <div class="family-category" data-aos="fade-up">
+                <h3 class="category-title"><i class="fa-solid fa-heart"></i> ॥ मीठो मनुहार ॥</h3>
+                <div class="manuhar-shayari">
+                    "खुशियो की रात होगी, जश्न जरा हट के होगा, हमारे भाई / चाचु / मामा की शादी में अंदाज जरा हटके होगा....."
+                </div>
+                <div class="names-pill-container">
+                    <span class="name-pill searchable-item">निकीता</span>
+                    <span class="name-pill searchable-item">वेदीका</span>
+                    <span class="name-pill searchable-item">जानवी</span>
+                    <span class="name-pill searchable-item">मितीशा</span>
+                    <span class="name-pill searchable-item">शीदी</span>
+                    <span class="name-pill searchable-item">आरव</span>
+                    <span class="name-pill searchable-item">आर्यन</span>
+                    <span class="name-pill searchable-item">आयुष</span>
+                    <span class="name-pill searchable-item">सीध्दी</span>
+                    <span class="name-pill searchable-item">सृष्टी</span>
+                    <span class="name-pill searchable-item">सीध्दार्थ</span>
+                    <span class="name-pill searchable-item">सारांश</span>
+                    <span class="name-pill searchable-item">रीध्वीका</span>
+                    <span class="name-pill searchable-item">आदीत्री</span>
+                    <span class="name-pill searchable-item">शीवाय</span>
+                    <span class="name-pill searchable-item">आलोक</span>
+                    <span class="name-pill searchable-item">सानवी</span>
+                    <span class="name-pill searchable-item">इसानी....</span>
+                </div>
+            </div>
+
+            <!-- MUKHYA ATITHI (SPECIAL GUESTS / MEHMAN) -->
+            <div class="family-category" data-aos="fade-up">
+                <h3 class="category-title"><i class="fa-solid fa-star"></i> ॥ मुख्य अतिथी (सम्माननीय मेहमान) ॥</h3>
+                <div class="guests-grid">
+                    <div class="guest-card searchable-item"><span class="guest-name">जवारलाल शाह</span><span class="guest-city"><i class="fa-solid fa-location-dot"></i> तलासरी</span></div>
+                    <div class="guest-card searchable-item"><span class="guest-name">अजय शाह</span><span class="guest-city"><i class="fa-solid fa-location-dot"></i> सुरत</span></div>
+                    <div class="guest-card searchable-item"><span class="guest-name">जगदीश शाह</span><span class="guest-city"><i class="fa-solid fa-location-dot"></i> कल्याण</span></div>
+                    <div class="guest-card searchable-item"><span class="guest-name">सुमीत शाह</span><span class="guest-city"><i class="fa-solid fa-location-dot"></i> गौरेगाव</span></div>
+                    <div class="guest-card searchable-item"><span class="guest-name">गणेशलाल शाह</span><span class="guest-city"><i class="fa-solid fa-location-dot"></i> दाहोद</span></div>
+                    <div class="guest-card searchable-item"><span class="guest-name">रामप्रसाद शाह</span><span class="guest-city"><i class="fa-solid fa-location-dot"></i> अहमदाबाद</span></div>
+                    <div class="guest-card searchable-item"><span class="guest-name">जगदीश शाह</span><span class="guest-city"><i class="fa-solid fa-location-dot"></i> सीलवासा</span></div>
+                    <div class="guest-card searchable-item"><span class="guest-name">सुदेश गुप्ता</span><span class="guest-city"><i class="fa-solid fa-location-dot"></i> अमरनाथ</span></div>
+                    <div class="guest-card searchable-item"><span class="guest-name">शिवशंकर शाह</span><span class="guest-city"><i class="fa-solid fa-location-dot"></i> तलासरी</span></div>
+                    <div class="guest-card searchable-item"><span class="guest-name">मुन्ना गुप्ता</span><span class="guest-city"><i class="fa-solid fa-location-dot"></i> वीरार</span></div>
+                    <div class="guest-card searchable-item"><span class="guest-name">दिनेश गुप्ता</span><span class="guest-city"><i class="fa-solid fa-location-dot"></i> माहीम</span></div>
+                    <div class="guest-card searchable-item"><span class="guest-name">दिलीप गुप्ता</span><span class="guest-city"><i class="fa-solid fa-location-dot"></i> बरोडा</span></div>
+                    <div class="guest-card searchable-item"><span class="guest-name">हरि ओम शाह</span><span class="guest-city"><i class="fa-solid fa-location-dot"></i> गजपुर</span></div>
+                    <div class="guest-card searchable-item"><span class="guest-name">नवनीत गुप्ता</span><span class="guest-city"><i class="fa-solid fa-location-dot"></i> अयोध्या</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. DIRECT CALL & WHATSAPP CONTACT SECTION -->
+        <section class="royal-section" data-aos="fade-up">
+            <div class="section-header">
+                <h2>॥ सीधा संपर्क (Direct Call & WhatsApp) ॥</h2>
+            </div>
+            <p style="text-align:center; margin-bottom:20px; font-size:1.05rem;">किसी भी जानकारी या मार्गदर्शन के लिए नीचे दिए गए नंबरों पर सीधे कॉल या व्हाट्सएप करें:</p>
+
+            <div class="contacts-grid">
+                <!-- Contact 1 -->
+                <div class="contact-card">
+                    <div class="contact-info">
+                        <span class="contact-number">+91 99747 50405</span>
+                        <span class="contact-tag">निमंत्रक परिवार</span>
+                    </div>
+                    <div class="contact-actions">
+                        <a href="tel:+919974750405" class="btn-call"><i class="fa-solid fa-phone"></i> Call करें</a>
+                        <a href="https://wa.me/919974750405?text=नमस्ते!%20नितीश%20और%20श्रेया%20के%20विवाह%20समारोह%20के%20संबंध%20में%20संपर्क%20कर%20रहा%20हूँ।" target="_blank" class="btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Contact 2 -->
+                <div class="contact-card">
+                    <div class="contact-info">
+                        <span class="contact-number">+91 98792 64649</span>
+                        <span class="contact-tag">निमंत्रक परिवार</span>
+                    </div>
+                    <div class="contact-actions">
+                        <a href="tel:+919879264649" class="btn-call"><i class="fa-solid fa-phone"></i> Call करें</a>
+                        <a href="https://wa.me/919879264649?text=नमस्ते!%20नितीश%20और%20श्रेया%20के%20विवाह%20समारोह%20के%20संबंध%20में%20संपर्क%20कर%20रहा%20हूँ।" target="_blank" class="btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Contact 3 -->
+                <div class="contact-card">
+                    <div class="contact-info">
+                        <span class="contact-number">+91 98982 92239</span>
+                        <span class="contact-tag">निमंत्रक परिवार</span>
+                    </div>
+                    <div class="contact-actions">
+                        <a href="tel:+919898292239" class="btn-call"><i class="fa-solid fa-phone"></i> Call करें</a>
+                        <a href="https://wa.me/919898292239?text=नमस्ते!%20नितीश%20और%20श्रेया%20के%20विवाह%20समारोह%20के%20संबंध%20में%20संपर्क%20कर%20रहा%20हूँ।" target="_blank" class="btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Contact 4 -->
+                <div class="contact-card">
+                    <div class="contact-info">
+                        <span class="contact-number">+91 74050 38203</span>
+                        <span class="contact-tag">निमंत्रक परिवार</span>
+                    </div>
+                    <div class="contact-actions">
+                        <a href="tel:+917405038203" class="btn-call"><i class="fa-solid fa-phone"></i> Call करें</a>
+                        <a href="https://wa.me/917405038203?text=नमस्ते!%20नितीश%20और%20श्रेया%20के%20विवाह%20समारोह%20के%20संबंध%20में%20संपर्क%20कर%20रहा%20हूँ।" target="_blank" class="btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Contact 5 -->
+                <div class="contact-card">
+                    <div class="contact-info">
+                        <span class="contact-number">+91 95101 45829</span>
+                        <span class="contact-tag">निमंत्रक परिवार</span>
+                    </div>
+                    <div class="contact-actions">
+                        <a href="tel:+919510145829" class="btn-call"><i class="fa-solid fa-phone"></i> Call करें</a>
+                        <a href="https://wa.me/919510145829?text=नमस्ते!%20नितीश%20और%20श्रेया%20के%20विवाह%20समारोह%20के%20संबंध%20में%20संपर्क%20कर%20रहा%20हूँ।" target="_blank" class="btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Venue Contact -->
+                <div class="contact-card" style="background:#fff9eb;">
+                    <div class="contact-info">
+                        <span class="contact-number">+91 98902 67130</span>
+                        <span class="contact-tag">विवाह हॉल (वापी)</span>
+                    </div>
+                    <div class="contact-actions">
+                        <a href="tel:+919890267130" class="btn-call"><i class="fa-solid fa-phone"></i> Call हॉल</a>
+                        <a href="https://wa.me/919890267130?text=नमस्ते!%20होटल%20रॉयल%20इन%20विवाह%20हॉल%20लोकेशन%20के%20लिए%20संपर्क।" target="_blank" class="btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. INTERACTIVE WHATSAPP RSVP & BLESSINGS -->
+        <section class="royal-section" data-aos="zoom-in">
+            <div class="section-header">
+                <h2>॥ अपनी उपस्थिति एवं शुभकामनाएं भेजें ॥</h2>
+            </div>
+
+            <div class="rsvp-box">
+                <div class="form-group">
+                    <label>आपका शुभ नाम (Your Name)</label>
+                    <input type="text" id="guestNameInput" placeholder="उदा. श्री राजेश शाह (सपरिवार)">
+                </div>
+                <div class="form-group">
+                    <label>आप किस कार्यक्रम में पधार रहे हैं?</label>
+                    <select id="eventSelect">
+                        <option value="सभी मांगलिक कार्यक्रमों में">सभी मांगलिक कार्यक्रमों में</option>
+                        <option value="शुभ विवाह (26 जनवरी - वापी)">शुभ विवाह (26 जनवरी - वापी)</option>
+                        <option value="प्रितीभोज (27 जनवरी - उमरगाम)">प्रितीभोज (27 जनवरी - उमरगाम)</option>
+                        <option value="हल्दी एवं उरदी समारोह">हल्दी एवं उरदी समारोह</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>वर-वधू के लिए आशीर्वाद संदेश</label>
+                    <textarea id="blessingMsg" rows="3" placeholder="चि. नितीश एवं अ. सौ. का. श्रेया को सुखद वैवाहिक जीवन की हार्दिक शुभकामनाएं!"></textarea>
+                </div>
+                <button class="whatsapp-rsvp-btn" onclick="sendWhatsAppRSVP()">
+                    <i class="fa-brands fa-whatsapp"></i> सीधे WhatsApp पर आशीर्वाद भेजें
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p style="font-size: 1.2rem; font-family: 'Rozha One', serif;">॥ श्री गणेशाय नमः ॥</p>
+        <p style="margin-top: 5px; opacity: 0.85;">संतोष रामधनी शाह एवं समस्त शाह परिवार आपका हार्दिक स्वागत करता है।</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Scroll Animations
+        AOS.init({
+            once: false,
+            mirror: true,
+            duration: 850,
+            offset: 80
+        });
+
+        // Web Audio API Synthesized Traditional Auspicious Chime/Melody (Zero External MP3 dependency so GitHub never breaks!)
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyInterval = null;
+
+        function playAuspiciousTone() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            // Indian Raag Yaman / Bhupali inspired gentle bell notes (Sa, Re, Ga, Pa, Dha, Sa')
+            const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00];
+            let step = 0;
+
+            melodyInterval = setInterval(() => {
+                if (!isPlaying) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.1);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.5);
+                step++;
+            }, 900);
+        }
+
+        function toggleMusic() {
+            const icon = document.getElementById('music-icon');
+            if (!isPlaying) {
+                isPlaying = true;
+                icon.className = 'fa-solid fa-volume-high';
+                playAuspiciousTone();
+            } else {
+                isPlaying = false;
+                icon.className = 'fa-solid fa-volume-xmark';
+                clearInterval(melodyInterval);
+            }
+        }
+
+        // Open Royal Curtain
+        function openInvitation() {
+            document.getElementById('curtain-overlay').classList.add('opened');
+            // Start subtle festive music automatically on user click
+            if (!isPlaying) {
+                toggleMusic();
+            }
+            // Burst extra petals on open
+            for(let i = 0; i < 35; i++) {
+                petals.push(createPetal(true));
+            }
+        }
+
+        // Countdown Timer to 26 Jan 2027
+        const weddingDate = new Date("January 26, 2027 19:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance > 0) {
+                document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+
+        // Search Filter for Gharwale & Mehman
+        function filterNames() {
+            const query = document.getElementById('nameSearch').value.toLowerCase();
+            const items = document.querySelectorAll('.searchable-item');
+            items.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                item.style.display = text.includes(query) ? '' : 'none';
+            });
+        }
+
+        // WhatsApp RSVP Sender
+        function sendWhatsAppRSVP() {
+            const name = document.getElementById('guestNameInput').value.trim() || "शुभचिंतक";
+            const eventChoice = document.getElementById('eventSelect').value;
+            const msg = document.getElementById('blessingMsg').value.trim() || "चि. नितीश एवं अ. सौ. का. श्रेया को सुखद वैवाहिक जीवन की हार्दिक शुभकामनाएं!";
+            
+            const fullText = `॥ श्री गणेशाय नमः ॥%0A%0A*शुभ विवाह निमंत्रण - RSVP*%0A*नाम:* ${encodeURIComponent(name)}%0A*उपस्थिति:* ${encodeURIComponent(eventChoice)}%0A*आशीर्वाद संदेश:* ${encodeURIComponent(msg)}`;
+            window.open(`https://wa.me/919974750405?text=${fullText}`, '_blank');
+        }
+
+        // Falling Rose & Marigold Petals Animation
+        const canvas = document.getElementById('petals-canvas');
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createPetal(burst = false) {
+            const colors = ['#ff4d6d', '#ffb703', '#fb8500', '#d90429', '#ffd166'];
+            return {
+                x: Math.random() * canvas.width,
+                y: burst ? Math.random() * canvas.height * 0.5 : -20,
+                size: Math.random() * 7 + 5,
+                speedY: Math.random() * 1.5 + 0.8,
+                speedX: Math.random() * 1.2 - 0.6,
+                rotation: Math.random() * 360,
+                rotSpeed: Math.random() * 2 - 1,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            };
+        }
+
+        for (let i = 0; i < 30; i++) {
+            petals.push(createPetal(true));
+        }
+
+        function animatePetals() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            petals.forEach((p, index) => {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.y * 0.01) * 0.5;
+                p.rotation += p.rotSpeed;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = 0.75;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, p.size, p.size * 0.6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                if (p.y > canvas.height + 20) {
+                    petals[index] = createPetal(false);
+                }
+            });
+            requestAnimationFrame(animatePetals);
+        }
+        animatePetals();
+    </script>
+</body>
+</html>
